@@ -39,3 +39,14 @@ def dividir(arg1, arg2):
         "b": arg2,
         "resultado": resultado
     }), 200
+
+@app.get("/api/multiplicar/arg1/arg2")
+def multiplicar(arg1, arg2):
+    resultado = arg1 * arg2
+
+    return jsonify({
+        "operacao": "multiplicar",
+        "a": arg1,
+        "b": arg2,
+        "resultado": resultado
+    }), 200
