@@ -1,0 +1,1 @@
+# Módulo de testes para a API Calculadora Flask
