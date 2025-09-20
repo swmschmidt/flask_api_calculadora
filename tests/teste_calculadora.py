@@ -12,7 +12,12 @@ import os
 # Adiciona o diretório raiz ao path para importar a aplicação
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.app import app
+try:
+    from app.app import app
+except ImportError:
+    # Fallback para quando executado diretamente do diretório raiz
+    sys.path.insert(0, os.getcwd())
+    from app.app import app
 
 
 class TesteCalculadora(unittest.TestCase):
